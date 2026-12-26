@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12 PHYSICS PRACTICAL — 5. SPECTROMETER &amp; DIFFRACTION GRATING (நிறமாலைமானி மற்றும் விளிம்பு விளைவுக் கீற்றணி)</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --secondary: #0284c7;
+    --accent: #16a34a;
+    --danger: #dc2626;
+    --purple: #7c3aed;
+    --gold: #eab308;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body { margin: 0; padding: 15px; background: #e2e8f0; color: #0f172a; line-height: 1.55; }
+
+  .page-container {
+    max-width: 1240px; margin: 0 auto; background: var(--card);
+    padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+
+  /* Header */
+  .doc-header {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white; padding: 14px 20px; border-radius: 8px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+  .doc-header h1 { margin: 0; font-size: 1.14rem; }
+  .header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .team-selector {
+    background: rgba(255,255,255,0.18); padding: 6px 12px; border-radius: 6px;
+    display: flex; align-items: center; gap: 8px; font-weight: bold; font-size: 0.9rem;
+  }
+  .team-selector select {
+    padding: 4px 8px; border-radius: 4px; border: none; font-weight: bold; color: #1e3a8a; cursor: pointer;
+  }
+  .hdr-btn {
+    background: #facc15; color: #000; border: none; padding: 8px 14px;
+    border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.85rem;
+  }
+  .hdr-btn.viva-btn { background: #ffffff; color: #1e3a8a; }
+
+  .section-title {
+    background: #eff6ff; border-left: 5px solid var(--primary);
+    padding: 8px 14px; margin: 22px 0 12px 0; font-size: 1.08rem;
+    font-weight: bold; color: var(--primary); border-radius: 0 6px 6px 0;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  }
+
+  sub, sup { line-height: 0; font-size: 0.75em; }
+
+  /* Proper HTML Fraction CSS */
+  .frac {
+    display: inline-flex; flex-direction: column; align-items: center;
+    vertical-align: middle; margin: 0 4px; font-size: 0.95em;
+  }
+  .frac .num {
+    border-bottom: 1.5px solid #0f172a; padding: 0 6px 2px 6px; text-align: center;
+  }
+  .frac .den {
+    padding: 2px 6px 0 6px; text-align: center;
+  }
+
+  /* Concept Box */
+  .concept-box {
+    background: #f0f9ff; border: 1.5px solid #38bdf8; border-left: 6px solid #0284c7;
+    border-radius: 8px; padding: 12px 16px; margin-bottom: 14px; font-size: 0.94rem;
+  }
+  .concept-box .tag {
+    display: inline-block; background: #0284c7; color: white; font-size: 0.76rem;
+    font-weight: bold; padding: 2px 8px; border-radius: 4px; margin-bottom: 6px;
+  }
+  .concept-box.warn {
+    background: #fef2f2; border-color: #f87171; border-left-color: #dc2626; color: #7f1d1d;
+  }
+  .concept-box.warn .tag { background: #dc2626; }
+  .concept-box.success {
+    background: #f0fdf4; border-color: #4ade80; border-left-color: #16a34a; color: #14532d;
+  }
+  .concept-box.success .tag { background: #16a34a; }
+
+  /* Formula Section */
+  .formula-grid {
+    display: grid; grid-template-columns: 1fr 2fr; gap: 15px; align-items: center;
+  }
+  @media (max-width: 768px) { .formula-grid { grid-template-columns: 1fr; } }
+  .formula-box {
+    background: #fefce8; border: 2px solid #eab308; border-radius: 8px;
+    padding: 16px; text-align: center; font-size: 1.08rem; font-weight: bold;
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.81rem; margin-bottom: 10px; }
+  th, td { border: 1px solid #94a3b8; padding: 5px 4px; text-align: center; }
+  th { background: #f1f5f9; color: #1e293b; font-weight: 700; }
+  tr.unit-row th {
+    background: #e2e8f0; color: #334155; font-size: 0.78rem; padding: 3px 4px; font-weight: 700;
+  }
+  .val-cell { font-weight: bold; color: var(--primary); }
+  .highlight-col { background: #fef9c3; font-weight: bold; color: #1e3a8a; }
+
+  /* Lab Workspace */
+  .lab-workspace {
+    display: grid; grid-template-columns: 260px 1fr; gap: 15px;
+    background: #f1f5f9; padding: 15px; border-radius: 10px; border: 2px solid #94a3b8;
+  }
+  @media (max-width: 920px) { .lab-workspace { grid-template-columns: 1fr; } }
+
+  .apparatus-tray {
+    background: white; padding: 12px; border-radius: 8px; border: 1px solid #cbd5e1;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .tray-title { font-weight: bold; font-size: 0.96rem; color: var(--primary); border-bottom: 2px solid #e2e8f0; padding-bottom: 5px; }
+  .app-row { display: flex; gap: 5px; align-items: stretch; }
+  .app-item {
+    flex: 1; padding: 9px 10px; border: 2px solid #0284c7; background: #e0f2fe; border-radius: 6px;
+    cursor: pointer; font-weight: 600; font-size: 0.83rem; text-align: left;
+    transition: 0.2s; display: flex; justify-content: space-between; align-items: center; color: #0f172a;
+  }
+  .app-item:hover { background: #bae6fd; }
+  .app-item.connected { background: #dcfce7; border-color: #16a34a; color: #166534; }
+  .plus-icon { font-size: 1.05rem; font-weight: 800; color: #0284c7; line-height: 1; }
+  .remove-btn {
+    display: none; align-items: center; justify-content: center;
+    background: #fee2e2; border: 1.5px solid #dc2626; color: #dc2626;
+    border-radius: 6px; padding: 0 9px; cursor: pointer; font-weight: bold; font-size: 0.85rem;
+  }
+  .remove-btn:hover { background: #fecaca; }
+
+  .tray-actions { display: flex; gap: 6px; margin-top: auto; padding-top: 8px; }
+  .auto-connect-btn {
+    flex: 1; padding: 9px 8px; background: #475569; color: white;
+    border: none; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: bold;
+  }
+  .disconnect-all-btn {
+    padding: 9px 12px; background: #dc2626; color: white;
+    border: none; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: bold;
+  }
+
+  .circuit-stage {
+    background: #0f172a; border: 2px solid #334155; border-radius: 10px; padding: 14px; color: #f8fafc;
+  }
+  .status-banner {
+    background: #fef08a; padding: 8px 12px; border-radius: 6px; font-weight: bold;
+    color: #854d0e; margin-bottom: 10px; font-size: 0.88rem; text-align: center;
+  }
+  .status-banner.ready { background: #dcfce7; color: #166534; }
+
+  /* Mode Switcher Tabs */
+  .mode-tabs {
+    display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;
+  }
+  .mode-tab {
+    flex: 1; padding: 9px 12px; border-radius: 7px; border: 2px solid #38bdf8;
+    background: #1e293b; color: #e2e8f0; font-weight: bold; cursor: pointer; font-size: 0.85rem; text-align: center;
+  }
+  .mode-tab.active {
+    background: #0284c7; color: #ffffff; border-color: #facc15; box-shadow: 0 0 10px rgba(56,189,248,0.4);
+  }
+
+  .stage-grid {
+    display: grid; grid-template-columns: 1.15fr 1.15fr; gap: 12px; align-items: stretch; margin-bottom: 10px;
+  }
+  @media (max-width: 860px) { .stage-grid { grid-template-columns: 1fr; } }
+
+  /* Spectrometer Top View Box */
+  .spectro-box {
+    background: #1e293b; border: 2px solid #475569; border-radius: 10px; padding: 8px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .spectro-box svg {
+    width: 100%; height: auto; max-height: 310px;
+  }
+
+  /* Eyepiece + Vernier Scale Panel */
+  .eyepiece-panel {
+    display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    background: #1e293b; border: 2px solid #475569; border-radius: 10px; padding: 12px;
+  }
+  .eyepiece-view {
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .eyepiece-circle {
+    width: 140px; height: 140px; border-radius: 50%; background: #020617;
+    border: 4px solid #64748b; position: relative; overflow: hidden;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.9);
+  }
+  .cw-v { position: absolute; left: 50%; top: 0; bottom: 0; width: 1.5px; background: rgba(255,255,255,0.65); transform: translateX(-50%); z-index: 5; }
+  .cw-h { position: absolute; top: 50%; left: 0; right: 0; height: 1.5px; background: rgba(255,255,255,0.65); transform: translateY(-50%); z-index: 5; }
+  .slit-line {
+    position: absolute; top: 16px; bottom: 16px; width: 4px; left: 50%;
+    border-radius: 2px; transform: translateX(-50%); display: none; z-index: 3;
+  }
+
+  /* Vernier Zoom Box (Full 0 to 30 divisions) */
+  .vernier-zoom-card {
+    background: #f8fafc; color: #0f172a; border-radius: 8px; padding: 8px; border: 2px solid #94a3b8;
+  }
+  .vernier-tabs { display: flex; gap: 5px; margin-bottom: 6px; }
+  .v-tab {
+    flex: 1; padding: 4px; font-size: 0.78rem; font-weight: bold; border-radius: 4px;
+    border: 1px solid #0284c7; background: #e0f2fe; color: #0369a1; cursor: pointer;
+  }
+  .v-tab.active { background: #1e3a8a; color: white; }
+
+  /* Telescope Controls */
+  .tele-controls {
+    background: #1e293b; border: 1.5px solid #475569; border-radius: 8px; padding: 10px 12px;
+  }
+  .fine-btns { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
+  .btn { padding: 7px 11px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; color: white; font-size: 0.81rem; transition: 0.2s; }
+  .btn-step { background: #334155; border: 1px solid #64748b; }
+  .btn-step:hover { background: #475569; }
+  .btn-snap { background: #d97706; color: #fff; }
+  .btn-rec-left { background: #16a34a; }
+  .btn-rec-right { background: #0284c7; }
+  .btn-del { background: #dc2626; padding: 5px 11px; font-size: 0.8rem; }
+
+  /* Color Quick Jump Bar */
+  .color-jump-bar {
+    display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 8px; padding-top: 8px;
+    border-top: 1px dashed #475569;
+  }
+  .c-btn {
+    padding: 4px 9px; border-radius: 5px; border: 1.5px solid #fff; font-weight: bold;
+    font-size: 0.78rem; cursor: pointer; color: #fff;
+  }
+
+  /* Calculations Grid */
+  .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+  @media (max-width: 820px) { .calc-grid { grid-template-columns: 1fr; } }
+  .calc-card {
+    background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px 16px; font-size: 0.9rem;
+  }
+  .calc-card h4 { margin: 0 0 10px 0; color: var(--primary); border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; }
+  .math-line { margin: 7px 0; display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+
+  /* Procedure Box */
+  .procedure-card {
+    background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px 20px; font-size: 0.95rem;
+  }
+  .procedure-card ul, .procedure-card ol { margin: 0; padding-left: 20px; }
+  .procedure-card li { margin-bottom: 7px; }
+  .boxed-formula {
+    display: inline-block; border: 2px solid #1e3a8a; background: #eff6ff;
+    padding: 8px 18px; border-radius: 6px; font-weight: bold; font-size: 1.12rem;
+    color: #1e3a8a; margin: 6px 0;
+  }
+
+  .final-result {
+    background: #ecfdf5; border: 2px solid #16a34a; border-radius: 8px;
+    padding: 15px 20px; margin-top: 15px; font-size: 1.03rem;
+  }
+
+  /* Viva Modal */
+  .modal {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.65); justify-content: center; align-items: center; z-index: 1000;
+  }
+  .modal-box {
+    background: white; padding: 22px; border-radius: 10px; max-width: 560px; width: 92%; max-height: 90vh; overflow-y: auto;
+  }
+  .viva-opt {
+    display: block; width: 100%; text-align: left; padding: 9px 12px; margin: 6px 0;
+    border: 1.5px solid #cbd5e1; border-radius: 6px; background: #f8fafc; cursor: pointer; font-size: 0.9rem;
+  }
+  .viva-opt:hover { background: #e0f2fe; border-color: #0284c7; }
+
+  @media print {
+    .apparatus-tray, .tele-controls, .mode-tabs, .header-actions, .concept-box, .btn-del { display: none !important; }
+    .lab-workspace { grid-template-columns: 1fr; }
+    .circuit-stage { background: #fff; color: #000; border-color: #94a3b8; }
+    .spectro-box, .eyepiece-panel { background: #f8fafc; color: #000; }
+    body { background: white; padding: 0; }
+    .page-container { box-shadow: none; padding: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-container">
+  <!-- Header -->
+  <div class="doc-header">
+    <div>
+      <h1>12 PHYSICS PRACTICAL — 5. நிறமாலைமானி மற்றும் விளிம்பு விளைவுக் கீற்றணி (Spectrometer &amp; Diffraction Grating)</h1>
+    </div>
+    <div class="header-actions">
+      <div class="team-selector">
+        <label for="teamSelect">Team No:</label>
+        <select id="teamSelect" onchange="changeTeam(this.value)"></select>
+      </div>
+      <button class="hdr-btn viva-btn" onclick="openViva()">❓ Viva கேள்விகள்</button>
+      <button class="hdr-btn" onclick="window.print()">🖨️ Print / PDF</button>
+    </div>
+  </div>
+
+  <!-- 1. Formula -->
+  <div class="section-title">1. வாய்ப்பாடு (Formula)</div>
+  <div class="concept-box">
+    <span class="tag">💡 தத்துவ விளக்கம் (Concept)</span><br>
+    பாதரச ஆவி விளக்கின் தொகுப்பு ஒளியானது விளிம்பு விளைவுக் கீற்றணியின் மீது நேர்க்குத்தாக விழும்போது, நேர்க்கதிரின் இருபுறமும் முதல் வரிசை (n = 1) நிறமாலை தோன்றுகிறது. இடதுபுற அளவீடு 360&deg;-க்கு அருகிலும் (எ.கா: 346&deg;), வலதுபுற அளவீடு 0&deg;-க்குப் பிறகும் (எ.கா: 14&deg;) வரும்போது வேறுபாடு 2&theta; காண <strong>360&deg; கூட்டி</strong> கணக்கிட வேண்டும்.
+  </div>
+
+  <div class="formula-grid">
+    <div class="formula-box">
+      தொகுப்பு ஒளியில் உள்ள நிறங்களின் அலைநீளம்<br><br>
+      <span style="font-size:1.3rem; color:#1e3a8a;">
+        &lambda; = <span class="frac">
+          <span class="num">sin &theta;</span>
+          <span class="den">n N</span>
+        </span> &nbsp;<span style="font-size:1rem;">m</span>
+      </span>
+    </div>
+    <table>
+      <thead>
+        <tr><th>குறியீடு</th><th>விளக்கம்</th><th>மதிப்பு / அலகு</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>&lambda;</strong></td><td>ஒளியின் அலைநீளம்</td><td>m (அல்லது &Aring;)</td></tr>
+        <tr><td><strong>&theta;</strong></td><td>விளிம்பு விளைவுக் கோணம்</td><td>டிகிரி</td></tr>
+        <tr><td><strong>n</strong></td><td>வரிசை எண்</td><td>1 (அலகு இல்லை)</td></tr>
+        <tr><td><strong>N</strong></td><td>கீற்றணியில் ஓரலகு நீளத்தில் உள்ள கோடுகளின் எண்ணிக்கை</td><td>5 &times; 10<sup>5</sup> கோடுகள்/மீட்டர்</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 2. Interactive Spectrometer & Grating Lab -->
+  <div class="section-title">2. நிறமாலைமானி மற்றும் கீற்றணி சோதனைக்கூடம் (Interactive Lab)</div>
+  <div id="stepExplanation" class="concept-box">
+    <span class="tag">📘 படி 1: கருவிகள் அமைப்பு</span><br>
+    <span id="whyText">இடதுபுறம் உள்ள 4 கருவிகளையும் கிளிக் செய்தோ அல்லது <strong>⚡ அனைத்தையும் இணை</strong> பொத்தானை அழுத்தியோ சோதனையைத் தொடங்குக.</span>
+  </div>
+
+  <div class="lab-workspace">
+    <!-- Left Apparatus Tray -->
+    <div class="apparatus-tray">
+      <div class="tray-title">🧰 தேவையானவை (Apparatus)</div>
+      <div style="font-size:0.78rem; color:#475569;">கிளிக் செய்து அமைக்கவும் (❌ அழுத்தி நீக்கவும்):</div>
+
+      <div class="app-row">
+        <button class="app-item" id="item-Lamp" onclick="connectItem('Lamp')"><span>1. பாதரச ஆவி விளக்கு</span><span class="plus-icon" id="chk-Lamp">+</span></button>
+        <button class="remove-btn" id="rem-Lamp" onclick="disconnectItem('Lamp')">❌</button>
+      </div>
+      <div class="app-row">
+        <button class="app-item" id="item-Coll" onclick="connectItem('Coll')"><span>2. இணையாக்கி (Collimator)</span><span class="plus-icon" id="chk-Coll">+</span></button>
+        <button class="remove-btn" id="rem-Coll" onclick="disconnectItem('Coll')">❌</button>
+      </div>
+      <div class="app-row">
+        <button class="app-item" id="item-Grat" onclick="connectItem('Grat')"><span>3. விளிம்பு விளைவுக் கீற்றணி (G)</span><span class="plus-icon" id="chk-Grat">+</span></button>
+        <button class="remove-btn" id="rem-Grat" onclick="disconnectItem('Grat')">❌</button>
+      </div>
+      <div class="app-row">
+        <button class="app-item" id="item-Tele" onclick="connectItem('Tele')"><span>4. தொலைநோக்கி (Telescope)</span><span class="plus-icon" id="chk-Tele">+</span></button>
+        <button class="remove-btn" id="rem-Tele" onclick="disconnectItem('Tele')">❌</button>
+      </div>
+
+      <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; padding:8px; font-size:0.79rem; color:#334155; margin-top:6px;">
+        <strong>📏 மாறிலிகள் &amp; மீச்சிற்றளவு:</strong><br>
+        மீச்சிற்றளவு (LC) = <strong>1'</strong><br>
+        வரிசை எண் (n) = <strong>1</strong><br>
+        N = <strong>5 &times; 10<sup>5</sup> கோடுகள்/மீட்டர்</strong>
+      </div>
+
+      <div class="tray-actions">
+        <button class="auto-connect-btn" onclick="connectAll()">⚡ அனைத்தையும் இணை</button>
+        <button class="disconnect-all-btn" onclick="disconnectAll()">🔄 நீக்கு</button>
+      </div>
+    </div>
+
+    <!-- Right Spectrometer Stage -->
+    <div class="circuit-stage">
+      <div id="statusBanner" class="status-banner">
+        ⚠️ கருவிகள் அமைக்கப்படவில்லை (0/4). அனைத்து கருவிகளையும் இணைக்கவும்!
+      </div>
+
+      <!-- Mode Switcher Tabs -->
+      <div class="mode-tabs">
+        <button id="tabModeNormal" class="mode-tab" onclick="switchMode('NORMAL')">1. நேர்குத்து படுகதிர் நிலை (90° &rarr; 45° அமைப்பு)</button>
+        <button id="tabModeSpectrum" class="mode-tab active" onclick="switchMode('SPECTRUM')">2. முதல் வரிசை நிறமாலை (இடது &amp; வலது அளவீடுகள்)</button>
+      </div>
+
+      <div class="stage-grid">
+        <!-- Top-View Spectrometer & Grating SVG -->
+        <div class="spectro-box">
+          <div style="font-weight:bold; font-size:0.84rem; color:#93c5fd; margin-bottom:4px;" id="diagramHeading">
+            நேர்குத்துப் படுகதிர் — முதல் வரிசை விளிம்பு விளைவு நிறமாலை
+          </div>
+          <svg viewBox="0 0 460 320">
+            <circle cx="230" cy="185" r="105" fill="#0f172a" stroke="#64748b" stroke-width="3"/>
+            <circle cx="230" cy="185" r="85" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,3"/>
+            <text x="230" y="92" font-size="10" fill="#94a3b8" text-anchor="middle">0°</text>
+            <text x="326" y="189" font-size="10" fill="#94a3b8" text-anchor="middle">90°</text>
+            <text x="230" y="284" font-size="10" fill="#94a3b8" text-anchor="middle">180°</text>
+            <text x="132" y="189" font-size="10" fill="#94a3b8" text-anchor="middle">270°</text>
+
+            <!-- Mercury Vapor Lamp -->
+            <g id="svg-Lamp" style="display:none;">
+              <circle cx="230" cy="16" r="11" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2.5"/>
+              <text x="248" y="20" font-size="11.5" font-weight="bold" fill="#e0f2fe">பாதரச ஆவி விளக்கு</text>
+            </g>
+
+            <!-- Collimator (C) -->
+            <g id="svg-Coll" style="display:none;">
+              <rect x="218" y="32" width="24" height="58" rx="3" fill="#475569" stroke="#cbd5e1" stroke-width="1.5"/>
+              <text x="186" y="62" font-size="11" font-weight="bold" fill="#cbd5e1">C (இணையாக்கி)</text>
+              <line x1="230" y1="90" x2="230" y2="185" stroke="#ffffff" stroke-width="2.2" stroke-opacity="0.9"/>
+            </g>
+
+            <!-- Diffraction Grating (G) -->
+            <g id="svg-Grat" style="display:none;">
+              <!-- Normal Incidence Mode -->
+              <g id="gratNormalGroup">
+                <rect x="192" y="180" width="76" height="9" rx="2" fill="rgba(56,189,248,0.45)" stroke="#38bdf8" stroke-width="2"/>
+                <text x="178" y="177" font-size="13" font-weight="bold" fill="#facc15">G</text>
+
+                <!-- Left 1st Order Spectrum (B, G, Y, R) -->
+                <line x1="230" y1="185" x2="185" y2="278" stroke="#3b82f6" stroke-width="1.8"/>
+                <line x1="230" y1="185" x2="165" y2="274" stroke="#22c55e" stroke-width="1.8"/>
+                <line x1="230" y1="185" x2="152" y2="268" stroke="#eab308" stroke-width="1.8"/>
+                <line x1="230" y1="185" x2="136" y2="258" stroke="#ef4444" stroke-width="1.8"/>
+                <text x="132" y="272" font-size="10" font-weight="bold" fill="#ef4444">R</text>
+                <text x="148" y="280" font-size="10" font-weight="bold" fill="#eab308">Y</text>
+                <text x="163" y="286" font-size="10" font-weight="bold" fill="#22c55e">G</text>
+                <text x="180" y="290" font-size="10" font-weight="bold" fill="#3b82f6">B</text>
+
+                <!-- Right 1st Order Spectrum (B, G, Y, R) -->
+                <line x1="230" y1="185" x2="275" y2="278" stroke="#3b82f6" stroke-width="1.8"/>
+                <line x1="230" y1="185" x2="295" y2="274" stroke="#22c55e" stroke-width="1.8"/>
+                <line x1="230" y1="185" x2="308" y2="268" stroke="#eab308" stroke-width="1.8"/>
+                <line x1="230" y1="185" x2="324" y2="258" stroke="#ef4444" stroke-width="1.8"/>
+                <text x="275" y="290" font-size="10" font-weight="bold" fill="#3b82f6">B</text>
+                <text x="292" y="286" font-size="10" font-weight="bold" fill="#22c55e">G</text>
+                <text x="307" y="280" font-size="10" font-weight="bold" fill="#eab308">Y</text>
+                <text x="323" y="272" font-size="10" font-weight="bold" fill="#ef4444">R</text>
+              </g>
+
+              <!-- 45° Reflection Setup Diagram -->
+              <g id="grat45Group" style="display:none;">
+                <g transform="rotate(45, 230, 185)">
+                  <rect x="192" y="180" width="76" height="9" rx="2" fill="rgba(56,189,248,0.45)" stroke="#38bdf8" stroke-width="2"/>
+                </g>
+                <text x="182" y="192" font-size="13" font-weight="bold" fill="#facc15">G (45°)</text>
+                <line x1="230" y1="185" x2="335" y2="185" stroke="#ffffff" stroke-width="2.2" stroke-dasharray="4,2"/>
+                <text x="342" y="180" font-size="10.5" fill="#fde047">90° எதிரொளிப்பு</text>
+              </g>
+            </g>
+
+            <!-- Rotating Telescope (T) -->
+            <g id="svg-Tele" transform="rotate(0, 230, 185)" style="display:none;">
+              <rect x="219" y="65" width="22" height="52" rx="3" fill="#0284c7" stroke="#f8fafc" stroke-width="1.5"/>
+              <rect x="223" y="45" width="14" height="20" rx="2" fill="#facc15" stroke="#0f172a" stroke-width="1"/>
+              <circle cx="230" cy="80" r="4" fill="#ef4444"/>
+              <text x="230" y="38" font-size="11" font-weight="bold" fill="#facc15" text-anchor="middle">T (V₁)</text>
+              <circle cx="230" cy="290" r="4" fill="#22c55e"/>
+              <text x="230" y="305" font-size="10" font-weight="bold" fill="#4ade80" text-anchor="middle">V₂</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Eyepiece View & Live Vernier Scale -->
+        <div class="eyepiece-panel">
+          <div class="eyepiece-view">
+            <div style="font-size:0.82rem; font-weight:bold; color:#fde047; margin-bottom:5px;">
+              🔭 தொலைநோக்கி கண்ணருகு பார்வை (Eyepiece)
+            </div>
+            <div class="eyepiece-circle" id="eyepieceCircle">
+              <div class="cw-v"></div>
+              <div class="cw-h"></div>
+              <div id="slitDirect" class="slit-line" style="background:#ffffff; box-shadow:0 0 12px #fff;"></div>
+              <div id="slitBlue" class="slit-line" style="background:#3b82f6; box-shadow:0 0 12px #3b82f6;"></div>
+              <div id="slitGreen" class="slit-line" style="background:#22c55e; box-shadow:0 0 12px #22c55e;"></div>
+              <div id="slitYellow" class="slit-line" style="background:#eab308; box-shadow:0 0 12px #eab308;"></div>
+              <div id="slitRed" class="slit-line" style="background:#ef4444; box-shadow:0 0 12px #ef4444;"></div>
+            </div>
+            <div id="slitStatusBadge" style="margin-top:6px; font-size:0.8rem; font-weight:bold; color:#94a3b8; text-align:center;">
+              நேர்கதிர் (0° 0') நிலையில் உள்ளது
+            </div>
+          </div>
+
+          <!-- Full 0-30 Divisions Vernier Zoom Card -->
+          <div class="vernier-zoom-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+              <strong style="font-size:0.8rem; color:#1e3a8a;">📏 வெர்னியர் அளவுகோல் (0–30 பிரிவுகள், LC = 1')</strong>
+              <div class="vernier-tabs" style="margin:0;">
+                <button id="btnV1" class="v-tab active" onclick="selectVernierView(1)">வெர்னியர் I</button>
+                <button id="btnV2" class="v-tab" onclick="selectVernierView(2)">வெர்னியர் II</button>
+              </div>
+            </div>
+            <svg id="vernierZoomSvg" viewBox="0 0 380 78" style="width:100%; height:76px; background:#fff; border:1px solid #cbd5e1; border-radius:4px;"></svg>
+            <div id="vernierLiveText" style="font-size:0.82rem; font-weight:bold; text-align:center; margin-top:4px; color:#0f172a;">
+              V₁: MSR = 0° 0' | VSC = 0 | TR = 0° 0'
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Telescope Rotation & Recording Controls -->
+      <div class="tele-controls">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+          <div>
+            <strong>தொலைநோக்கி கோணம் (V₁):</strong>
+            <span id="teleAngleDisplay" style="color:#facc15; font-weight:bold; font-size:1.08rem;">0° 0'</span>
+          </div>
+          <div style="font-size:0.8rem; color:#cbd5e1;">
+            இடதுபுறம்: 340° – 350° | நேர்கதிர்: 0° | வலதுபுறம்: 10° – 20°
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="font-size:0.78rem;">0°</span>
+          <input type="range" id="teleSlider" min="0" max="21599" step="1" value="0" style="flex:1;" oninput="setTelescopeMinutes(this.value)">
+          <span style="font-size:0.78rem;">360°</span>
+        </div>
+
+        <div class="fine-btns">
+          <button class="btn btn-step" onclick="nudgeTelescope(-30)">&minus;30'</button>
+          <button class="btn btn-step" onclick="nudgeTelescope(-1)">&minus;1'</button>
+          <button class="btn btn-step" onclick="nudgeTelescope(1)">+1'</button>
+          <button class="btn btn-step" onclick="nudgeTelescope(30)">+30'</button>
+          <button class="btn btn-snap" onclick="snapToNearestColor()">🎯 அருகிலுள்ள நிறக்கோட்டில் பொருத்து</button>
+          <button class="btn btn-rec-left" id="btnRecLeft" onclick="recordCurrentColor('left')" style="margin-left:auto;">📥 இடது அளவீடு பதிவு</button>
+          <button class="btn btn-rec-right" id="btnRecRight" onclick="recordCurrentColor('right')">📥 வலது அளவீடு பதிவு</button>
+        </div>
+
+        <!-- Quick Jump to Left / Right Spectrum Colors -->
+        <div class="color-jump-bar">
+          <span style="font-size:0.78rem; color:#93c5fd; font-weight:bold;">விரைவு தேர்வு:</span>
+          <button class="c-btn" style="background:#2563eb;" onclick="jumpToColor('B','left')">இடது நீலம்</button>
+          <button class="c-btn" style="background:#16a34a;" onclick="jumpToColor('G','left')">இடது பச்சை</button>
+          <button class="c-btn" style="background:#ca8a04;" onclick="jumpToColor('Y','left')">இடது மஞ்சள்</button>
+          <button class="c-btn" style="background:#dc2626;" onclick="jumpToColor('R','left')">இடது சிவப்பு</button>
+          <span style="color:#64748b;">|</span>
+          <button class="c-btn" style="background:#2563eb;" onclick="jumpToColor('B','right')">வலது நீலம்</button>
+          <button class="c-btn" style="background:#16a34a;" onclick="jumpToColor('G','right')">வலது பச்சை</button>
+          <button class="c-btn" style="background:#ca8a04;" onclick="jumpToColor('Y','right')">வலது மஞ்சள்</button>
+          <button class="c-btn" style="background:#dc2626;" onclick="jumpToColor('R','right')">வலது சிவப்பு</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Observation Table -->
+  <div class="section-title">
+    <span>3. அட்டவணை மற்றும் காட்சிப்பதிவுகள் (மீச்சிற்றளவு LC = 1')</span>
+    <button class="btn btn-del" onclick="clearAllTable()">🗑️ அட்டவணையை அழி</button>
+  </div>
+
+  <div style="overflow-x:auto;">
+    <table>
+      <thead>
+        <tr>
+          <th rowspan="4">ஒளியின் நிறம்</th>
+          <th colspan="12">விளிம்பு விளைவு அடைந்த ஒளியின் அளவீடு</th>
+          <th colspan="3">வேறுபாடு 2&theta;</th>
+          <th rowspan="3">சராசரி 2&theta;</th>
+          <th rowspan="3">&theta;</th>
+        </tr>
+        <tr>
+          <th colspan="6">இடது</th>
+          <th colspan="6">வலது</th>
+          <th rowspan="2">வெர்னியர் I</th>
+          <th rowspan="2">வெர்னியர் II</th>
+          <th rowspan="2">சராசரி</th>
+        </tr>
+        <tr>
+          <th colspan="3">வெர்னியர் I</th>
+          <th colspan="3">வெர்னியர் II</th>
+          <th colspan="3">வெர்னியர் I</th>
+          <th colspan="3">வெர்னியர் II</th>
+        </tr>
+        <tr class="unit-row">
+          <th>MSR<br>டிகிரி</th><th>VSC<br>பிரிவு</th><th>TR<br>டிகிரி</th>
+          <th>MSR<br>டிகிரி</th><th>VSC<br>பிரிவு</th><th>TR<br>டிகிரி</th>
+          <th>MSR<br>டிகிரி</th><th>VSC<br>பிரிவு</th><th>TR<br>டிகிரி</th>
+          <th>MSR<br>டிகிரி</th><th>VSC<br>பிரிவு</th><th>TR<br>டிகிரி</th>
+          <th>டிகிரி</th><th>டிகிரி</th><th>டிகிரி</th>
+          <th>டிகிரி</th><th>டிகிரி</th>
+        </tr>
+      </thead>
+      <tbody id="obsTableBody"></tbody>
+    </table>
+  </div>
+
+  <!-- 4. Calculations -->
+  <div class="section-title">4. கணக்கீடுகள் (Calculations)</div>
+  <div class="calc-grid">
+    <div class="calc-card" id="calcCard-B">
+      <h4>(1) நீல நிற ஒளிக்கு (Blue):</h4>
+      <div class="math-line">வெர்னியர் - I : 2&theta; = ____</div>
+      <div class="math-line">வெர்னியர் - II : 2&theta; = ____</div>
+      <div class="math-line">சராசரி : 2&theta; = ____ &nbsp;&rArr;&nbsp; &theta;<sub>B</sub> = ____</div>
+      <div class="math-line">&lambda;<sub>B</sub> = <span class="frac"><span class="num">sin &theta;<sub>B</sub></span><span class="den">n N</span></span> = ____ &times; 10<sup>&minus;10</sup> m = ____ &Aring;</div>
+    </div>
+
+    <div class="calc-card" id="calcCard-G">
+      <h4>(2) பச்சை நிற ஒளிக்கு (Green):</h4>
+      <div class="math-line">வெர்னியர் - I : 2&theta; = ____</div>
+      <div class="math-line">வெர்னியர் - II : 2&theta; = ____</div>
+      <div class="math-line">சராசரி : 2&theta; = ____ &nbsp;&rArr;&nbsp; &theta;<sub>G</sub> = ____</div>
+      <div class="math-line">&lambda;<sub>G</sub> = <span class="frac"><span class="num">sin &theta;<sub>G</sub></span><span class="den">n N</span></span> = ____ &times; 10<sup>&minus;10</sup> m = ____ &Aring;</div>
+    </div>
+
+    <div class="calc-card" id="calcCard-Y">
+      <h4>(3) மஞ்சள் நிற ஒளிக்கு (Yellow):</h4>
+      <div class="math-line">வெர்னியர் - I : 2&theta; = ____</div>
+      <div class="math-line">வெர்னியர் - II : 2&theta; = ____</div>
+      <div class="math-line">சராசரி : 2&theta; = ____ &nbsp;&rArr;&nbsp; &theta;<sub>Y</sub> = ____</div>
+      <div class="math-line">&lambda;<sub>Y</sub> = <span class="frac"><span class="num">sin &theta;<sub>Y</sub></span><span class="den">n N</span></span> = ____ &times; 10<sup>&minus;10</sup> m = ____ &Aring;</div>
+    </div>
+
+    <div class="calc-card" id="calcCard-R">
+      <h4>(4) சிவப்பு நிற ஒளிக்கு (Red):</h4>
+      <div class="math-line">வெர்னியர் - I : 2&theta; = ____</div>
+      <div class="math-line">வெர்னியர் - II : 2&theta; = ____</div>
+      <div class="math-line">சராசரி : 2&theta; = ____ &nbsp;&rArr;&nbsp; &theta;<sub>R</sub> = ____</div>
+      <div class="math-line">&lambda;<sub>R</sub> = <span class="frac"><span class="num">sin &theta;<sub>R</sub></span><span class="den">n N</span></span> = ____ &times; 10<sup>&minus;10</sup> m = ____ &Aring;</div>
+    </div>
+  </div>
+
+  <!-- 5. Procedure -->
+  <div class="section-title">5. செய்முறை (Procedure)</div>
+  <div class="procedure-card">
+    <p style="margin-top:0; font-weight:bold; color:#1e3a8a;">தொடக்க சீரமைவுகள்:</p>
+    <ol>
+      <li>குறுக்குக்கம்பிகள் தெளிவாகத் தெரியுமாறு கண்ணருகு லென்ஸ் சரிசெய்யப்படுகிறது.</li>
+      <li>இணையாக்கியின் பிளவு செங்குத்தாகவும், மெல்லியதாகவும் வைக்கப்படுகிறது.</li>
+      <li>தொலைவில் உள்ள பொருளின் தலைகீழ்பிம்பம் தெளிவாகத் தெரியுமாறு தொலைநோக்கி சரிசெய்யப்படுகிறது.</li>
+      <li>பின்பு தொலைநோக்கியை இணையாக்கியுடன் ஒரே நேர்கோட்டில் அமைத்து, பிளவின் தெளிவான பிம்பம் தெரியுமாறு இணையாக்கி சரிசெய்யப்படுகிறது.</li>
+      <li>முப்பட்டகமேசை கிடைமட்டத்தில் அமையுமாறு செய்யப்படுகிறது.</li>
+    </ol>
+
+    <p style="font-weight:bold; color:#1e3a8a; margin-top:12px;">1. நேர்குத்து படுகதிரைப் பெறும் முறை:</p>
+    <ul>
+      <li>பாதரச ஆவி விளக்கால் (வெள்ளை நிற ஒளி) பிளவு ஒளியூட்டப்பட்டு, இணையாக்கியுடன் ஒரே நேர்கோட்டில் இருக்குமாறு தொலைநோக்கி சுழற்றப்படுகிறது.</li>
+      <li>நேர்கதிருக்கான பிளவின் பிம்பம் செங்குத்துக் குறுக்குக்கம்பியுடன் இணையுமாறு செய்து, வெர்னியர் அளவீடு 0&deg; &ndash; 180&deg; என்று இருக்குமாறு வெர்னியர் வட்டு மட்டும் சுழற்றப்படுகிறது.</li>
+      <li>தொலைநோக்கியானது 90&deg; இடஞ்சுழியாகச் சுழற்றப்பட்டு, சமதள விளிம்பு விளைவுக் கீற்றணி பட்டக மேசையில் பொருத்தப்படுகிறது.</li>
+      <li>கீற்றணியில் பட்டு எதிரொளிக்கும் பிளவின் பிம்பம் தொலைநோக்கியில் பிடிக்கப்பட்டு, அதன் செங்குத்துக் குறுக்குக்கம்பியுடன் பொருந்துமாறு கீற்றணி மேசை சரிசெய்யப்படுகிறது.</li>
+      <li>தற்போது கீற்றணி மேசையைத் தகுந்த திசையில் 45&deg; சுழற்றப்படுகிறது. இதனால், இணையாக்கியிலிருந்து வரும் ஒளியானது கீற்றணி மீது நேர்க்குத்தாக விழுகிறது.</li>
+    </ul>
+
+    <p style="font-weight:bold; color:#1e3a8a; margin-top:12px;">2. தொகுப்பு ஒளியின் அலைநீளம் கண்டறிதல்:</p>
+    <ul>
+      <li>தொலைநோக்கியானது இணையாக்கியுடன் ஒரே நேர்கோட்டில் வைக்கப்படும்போது, நேர்க்கதிரின் இருபுறமும் விளிம்பு விளைவு அடைந்த முதல் வரிசை நிறமாலை தோன்றுகிறது.</li>
+      <li>தொலைநோக்கியை இடதுபுறமும் வலதுபுறமும் திருப்பி, நீலம், பச்சை, மஞ்சள் மற்றும் சிவப்பு ஆகிய ஒவ்வொரு நிறத்திற்கும் வெர்னியர் அளவீடுகள் குறிக்கப்படுகின்றன.</li>
+      <li>இவ்விரு அளவீடுகளுக்கும் உள்ள வேறுபாடு 2&theta; மதிப்பைத் தரும்; இதில் பாதி அந்நிறத்திற்குரிய விளிம்பு விளைவுக் கோணம் &theta; ஆகும்.</li>
+      <li>
+        தொகுப்பு ஒளியில் உள்ள நிறங்களின் அலைநீள வாய்ப்பாடு:<br>
+        <div class="boxed-formula">
+          &lambda; = <span class="frac"><span class="num">sin &theta;</span><span class="den">n N</span></span> &nbsp;m
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- 6. Result -->
+  <div class="section-title">6. முடிவு (Result)</div>
+  <div class="final-result">
+    <div style="font-weight:bold; margin-bottom:6px; color:#14532d;">தொகுப்பு ஒளியில் உள்ள நிறங்களின் அலைநீளங்களின் மதிப்பு:</div>
+    <div>1. நீல நிற வரியின் அலைநீளம் : <strong>&lambda;<sub>B</sub> = <span id="res_B">____ &times; 10<sup>&minus;10</sup> m = ____ &Aring;</span></strong></div>
+    <div style="margin-top:5px;">2. பச்சை நிற வரியின் அலைநீளம் : <strong>&lambda;<sub>G</sub> = <span id="res_G">____ &times; 10<sup>&minus;10</sup> m = ____ &Aring;</span></strong></div>
+    <div style="margin-top:5px;">3. மஞ்சள் நிற வரியின் அலைநீளம் : <strong>&lambda;<sub>Y</sub> = <span id="res_Y">____ &times; 10<sup>&minus;10</sup> m = ____ &Aring;</span></strong></div>
+    <div style="margin-top:5px;">4. சிவப்பு நிற வரியின் அலைநீளம் : <strong>&lambda;<sub>R</sub> = <span id="res_R">____ &times; 10<sup>&minus;10</sup> m = ____ &Aring;</span></strong></div>
+  </div>
+</div>
+
+<!-- Viva Modal -->
+<div id="vivaModal" class="modal">
+  <div class="modal-box">
+    <h3 style="margin-top:0; color:#1e3a8a;">❓ வாய்வழி கேள்விகள் (விளிம்பு விளைவுக் கீற்றணி)</h3>
+
+    <p><strong>1. விளிம்பு விளைவுக் கீற்றணி (Diffraction Grating) என்றால் என்ன?</strong></p>
+    <button class="viva-opt" onclick="checkViva(this, true, 'சரி! ஒரு சமதளக் கண்ணாடித் தகட்டில் மிக நெருக்கமாக வரையப்பட்ட சம அகலமுள்ள ஒளிபுகும் மற்றும் ஒளிபுகா கோடுகளின் தொகுப்பே விளிம்பு விளைவுக் கீற்றணி ஆகும்.')">சம அகலமுள்ள மிக நெருக்கமான கோடுகள் வரையப்பட்ட சமதளக் கண்ணாடித் தகடு</button>
+    <button class="viva-opt" onclick="checkViva(this, false, 'தவறு!')">ஒரு முக்கோண வடிவ கண்ணாடி முப்பட்டகம்</button>
+
+    <p style="margin-top:12px;"><strong>2. சோதனையில் கீற்றணி மாறிலி (N) மதிப்பு எவ்வளவு எடுத்துக்கொள்ளப்படுகிறது?</strong></p>
+    <button class="viva-opt" onclick="checkViva(this, true, 'சரி! N = 5 × 10⁵ கோடுகள்/மீட்டர் (அதாவது 1 செ.மீ-க்கு 5000 கோடுகள்).')">N = 5 &times; 10<sup>5</sup> கோடுகள்/மீட்டர்</button>
+    <button class="viva-opt" onclick="checkViva(this, false, 'தவறு!')">N = 5 &times; 10<sup>2</sup> கோடுகள்/மீட்டர்</button>
+
+    <p style="margin-top:12px;"><strong>3. பாதரச ஆவி விளக்கின் நிறமாலையில் எந்த நிறத்திற்கு விளிம்பு விளைவுக் கோணம் (&theta;) அதிகமாக இருக்கும்?</strong></p>
+    <button class="viva-opt" onclick="checkViva(this, true, 'சரி! sin θ = n N λ என்பதால், அலைநீளம் (λ) அதிகம் கொண்ட சிவப்பு (Red) நிறத்திற்கு விளிம்பு விளைவுக் கோணம் அதிகமாக இருக்கும்.')">சிவப்பு நிறம் (Red — அதிக அலைநீளம்)</button>
+    <button class="viva-opt" onclick="checkViva(this, false, 'தவறு!')">நீல நிறம் (Blue)</button>
+
+    <div id="vivaFeedback" style="margin-top:12px; font-weight:bold; padding:8px; border-radius:6px;"></div>
+    <br>
+    <button class="btn" style="background:#334155;" onclick="closeViva()">மூடு</button>
+  </div>
+</div>
+
+<script>
+  let currentTeam = 1;
+  const APPARATUS = ['Lamp', 'Coll', 'Grat', 'Tele'];
+  let connected = { Lamp: false, Coll: false, Grat: false, Tele: false };
+
+  let currentMode = 'SPECTRUM';
+  let teleMinutes = 0;
+  let activeVernierView = 1;
+
+  const COLORS = [
+    { key: 'B', name: 'நீலம்', sub: 'B', css: '#3b82f6', baseThetaMin: 752 },
+    { key: 'G', name: 'பச்சை', sub: 'G', css: '#22c55e', baseThetaMin: 952 },
+    { key: 'Y', name: 'மஞ்சள்', sub: 'Y', css: '#eab308', baseThetaMin: 1012 },
+    { key: 'R', name: 'சிவப்பு', sub: 'R', css: '#ef4444', baseThetaMin: 1102 }
+  ];
+
+  let records = {
+    B: { left: null, right: null },
+    G: { left: null, right: null },
+    Y: { left: null, right: null },
+    R: { left: null, right: null }
+  };
+
+  const teamSelect = document.getElementById('teamSelect');
+  for (let t = 1; t <= 30; t++) {
+    const opt = document.createElement('option');
+    opt.value = t;
+    opt.innerText = `Team ${t}`;
+    teamSelect.appendChild(opt);
+  }
+
+  function buildObservationTableRows() {
+    const tbody = document.getElementById('obsTableBody');
+    let html = '';
+    COLORS.forEach(c => {
+      html += `
+        <tr>
+          <td style="font-weight:bold; color:${c.css === '#eab308' ? '#b45309' : c.css};">${c.name}</td>
+          <td id="t_${c.key}_L_v1_msr">-</td><td id="t_${c.key}_L_v1_vsc">-</td><td id="t_${c.key}_L_v1_tr" class="val-cell">-</td>
+          <td id="t_${c.key}_L_v2_msr">-</td><td id="t_${c.key}_L_v2_vsc">-</td><td id="t_${c.key}_L_v2_tr" class="val-cell">-</td>
+          <td id="t_${c.key}_R_v1_msr">-</td><td id="t_${c.key}_R_v1_vsc">-</td><td id="t_${c.key}_R_v1_tr" class="val-cell">-</td>
+          <td id="t_${c.key}_R_v2_msr">-</td><td id="t_${c.key}_R_v2_vsc">-</td><td id="t_${c.key}_R_v2_tr" class="val-cell">-</td>
+          <td id="t_${c.key}_diff1" class="highlight-col">-</td>
+          <td id="t_${c.key}_diff2" class="highlight-col">-</td>
+          <td id="t_${c.key}_avg2t" class="highlight-col">-</td>
+          <td id="t_${c.key}_avg2t_dup" class="highlight-col">-</td>
+          <td id="t_${c.key}_theta" class="highlight-col">-</td>
+        </tr>
+      `;
+    });
+    tbody.innerHTML = html;
+  }
+
+  function changeTeam(t) {
+    currentTeam = parseInt(t);
+    clearAllTable();
+    updateSpectrometerView();
+    setExplanation('', `👥 Team ${currentTeam} தேர்ந்தெடுக்கப்பட்டது`, `Team ${currentTeam}-க்கான கீற்றணி தயாராக உள்ளது. இடது மற்றும் வலது நிறக் கோடுகளைப் பதிவு செய்க.`);
+  }
+
+  function getTeamColorTargets() {
+    const offset = ((currentTeam * 3) % 13) - 6;
+    const map = {};
+    COLORS.forEach(c => {
+      const theta = c.baseThetaMin + offset;
+      map[c.key] = {
+        leftMin: (21600 - theta) % 21600,
+        rightMin: theta % 21600
+      };
+    });
+    return map;
+  }
+
+  function formatDegMin(totalMins) {
+    totalMins = ((Math.round(totalMins) % 21600) + 21600) % 21600;
+    const deg = Math.floor(totalMins / 60);
+    const min = totalMins % 60;
+    return `${deg}° ${min}'`;
+  }
+
+  function formatDurationDegMin(mins) {
+    mins = Math.round(mins);
+    const deg = Math.floor(mins / 60);
+    const min = mins % 60;
+    return `${deg}° ${min}'`;
+  }
+
+  function getVernierParts(totalMins) {
+    totalMins = ((Math.round(totalMins) % 21600) + 21600) % 21600;
+    const halfDegIndex = Math.floor(totalMins / 30);
+    const msrMins = halfDegIndex * 30;
+    const vsc = totalMins % 30;
+    return {
+      msrText: formatDegMin(msrMins),
+      vsc: vsc,
+      trText: formatDegMin(totalMins)
+    };
+  }
+
+  function circularDiffMinutes(val1, val2) {
+    let raw = Math.abs(val1 - val2);
+    if (raw > 10800) {
+      const smaller = Math.min(val1, val2);
+      const larger = Math.max(val1, val2);
+      return {
+        diffMins: (smaller + 21600) - larger,
+        used360: true,
+        smaller,
+        larger
+      };
+    }
+    return {
+      diffMins: raw,
+      used360: false,
+      smaller: Math.min(val1, val2),
+      larger: Math.max(val1, val2)
+    };
+  }
+
+  function setExplanation(type, tag, msg) {
+    const box = document.getElementById('stepExplanation');
+    box.className = 'concept-box' + (type ? ' ' + type : '');
+    box.innerHTML = `<span class="tag">${tag}</span><br>${msg}`;
+  }
+
+  function isAllConnected() {
+    return APPARATUS.every(k => connected[k]);
+  }
+
+  function refreshApparatusUI() {
+    let count = 0;
+    APPARATUS.forEach(item => {
+      const btn = document.getElementById('item-' + item);
+      const chk = document.getElementById('chk-' + item);
+      const rem = document.getElementById('rem-' + item);
+      const svgEl = document.getElementById('svg-' + item);
+
+      if (connected[item]) {
+        count++;
+        btn.classList.add('connected');
+        chk.innerText = '✅';
+        chk.className = '';
+        rem.style.display = 'inline-flex';
+        if (svgEl) svgEl.style.display = 'block';
+      } else {
+        btn.classList.remove('connected');
+        chk.innerText = '+';
+        chk.className = 'plus-icon';
+        rem.style.display = 'none';
+        if (svgEl) svgEl.style.display = 'none';
+      }
+    });
+
+    const banner = document.getElementById('statusBanner');
+    if (count === 4) {
+      banner.className = 'status-banner ready';
+      banner.innerText = '✅ நிறமாலைமானி மற்றும் கீற்றணி தயார்! இடது மற்றும் வலது புறங்களில் B, G, Y, R நிறங்களைப் பதிவு செய்க.';
+    } else {
+      banner.className = 'status-banner';
+      banner.innerText = `⚠️ கருவிகள் முழுமையாக இணைக்கப்படவில்லை (${count}/4). இடதுபுறம் உள்ள கருவிகளை இணைக்கவும்!`;
+    }
+    updateSpectrometerView();
+  }
+
+  function connectItem(item) {
+    connected[item] = true;
+    refreshApparatusUI();
+    if (isAllConnected()) {
+      setExplanation('success', '✅ கருவிகள் தயார்', 'கீழே உள்ள <strong>விரைவு தேர்வு</strong> பொத்தான்கள் அல்லது ஸ்லைடரைப் பயன்படுத்தி இடது மற்றும் வலது நிறக்கோடுகளைக் குறுக்குக்கம்பியில் பொருத்திப் பதிவு செய்க.');
+    }
+  }
+
+  function disconnectItem(item) {
+    connected[item] = false;
+    refreshApparatusUI();
+  }
+
+  function connectAll() {
+    APPARATUS.forEach(k => { connected[k] = true; });
+    refreshApparatusUI();
+    setExplanation('success', '⚡ அனைத்து கருவிகளும் இணைக்கப்பட்டன', 'இடதுபுறம் (நீலம், பச்சை, மஞ்சள், சிவப்பு) மற்றும் வலதுபுறம் (நீலம், பச்சை, மஞ்சள், சிவப்பு) அளவீடுகளைப் பதிவு செய்க.');
+  }
+
+  function disconnectAll() {
+    APPARATUS.forEach(k => { connected[k] = false; });
+    refreshApparatusUI();
+  }
+
+  function switchMode(mode) {
+    currentMode = mode;
+    document.getElementById('tabModeNormal').classList.toggle('active', mode === 'NORMAL');
+    document.getElementById('tabModeSpectrum').classList.toggle('active', mode === 'SPECTRUM');
+
+    const gratNorm = document.getElementById('gratNormalGroup');
+    const grat45 = document.getElementById('grat45Group');
+    const heading = document.getElementById('diagramHeading');
+
+    if (mode === 'NORMAL') {
+      heading.innerText = 'நேர்குத்து படுகதிர் பெறும் முறை (90° எதிரொளிப்பு & 45° சுழற்சி)';
+      gratNorm.style.display = 'none';
+      grat45.style.display = 'block';
+      setExplanation('', '📐 படி 1: நேர்குத்து படுகதிர் நிலை', 'தொலைநோக்கியை 90° இடஞ்சுழியாகச் சுழற்றி எதிரொளிப்பு கதிரைப் பிடித்து, கீற்றணி மேசையை 45° சுழற்றுவதால் ஒளி நேர்க்குத்தாக விழுகிறது.');
+    } else {
+      heading.innerText = 'நேர்குத்துப் படுகதிர் — முதல் வரிசை விளிம்பு விளைவு நிறமாலை';
+      gratNorm.style.display = 'block';
+      grat45.style.display = 'none';
+      setExplanation('', '🌈 படி 2: முதல் வரிசை நிறமாலை அளவீடுகள்', 'நேர்க்கதிரின் (0°) இடது மற்றும் வலது புறங்களில் தெரியும் நீலம், பச்சை, மஞ்சள், சிவப்பு வரிகளைக் குறுக்குக்கம்பியில் பொருத்திப் பதிவு செய்க.');
+    }
+    updateSpectrometerView();
+  }
+
+  function setTelescopeMinutes(val) {
+    teleMinutes = ((parseInt(val) % 21600) + 21600) % 21600;
+    document.getElementById('teleSlider').value = teleMinutes;
+    updateSpectrometerView();
+  }
+
+  function nudgeTelescope(deltaMin) {
+    setTelescopeMinutes(teleMinutes + deltaMin);
+  }
+
+  function jumpToColor(colorKey, side) {
+    if (!isAllConnected()) {
+      setExplanation('warn', '⚠️ கருவிகள் இணைக்கப்படவில்லை', 'முதலில் இடதுபுறம் உள்ள 4 கருவிகளையும் இணைக்கவும்.');
+      return;
+    }
+    if (currentMode !== 'SPECTRUM') switchMode('SPECTRUM');
+    const targets = getTeamColorTargets();
+    const targetMin = side === 'left' ? targets[colorKey].leftMin : targets[colorKey].rightMin;
+    setTelescopeMinutes(targetMin);
+  }
+
+  function snapToNearestColor() {
+    if (!isAllConnected()) {
+      setExplanation('warn', '⚠️ கருவிகள் இணைக்கப்படவில்லை', 'முதலில் இடதுபுறம் உள்ள 4 கருவிகளையும் இணைக்கவும்.');
+      return;
+    }
+    const targets = getTeamColorTargets();
+    let bestTarget = 0;
+    let bestDiff = circularDiffMinutes(teleMinutes, 0).diffMins;
+
+    COLORS.forEach(c => {
+      ['leftMin', 'rightMin'].forEach(sideKey => {
+        const d = circularDiffMinutes(teleMinutes, targets[c.key][sideKey]).diffMins;
+        if (d < bestDiff) {
+          bestDiff = d;
+          bestTarget = targets[c.key][sideKey];
+        }
+      });
+    });
+    setTelescopeMinutes(bestTarget);
+  }
+
+  function selectVernierView(vNum) {
+    activeVernierView = vNum;
+    document.getElementById('btnV1').classList.toggle('active', vNum === 1);
+    document.getElementById('btnV2').classList.toggle('active', vNum === 2);
+    updateSpectrometerView();
+  }
+
+  function updateSpectrometerView() {
+    const degFloat = teleMinutes / 60;
+    document.getElementById('teleAngleDisplay').innerText = formatDegMin(teleMinutes);
+
+    const teleSvg = document.getElementById('svg-Tele');
+    if (teleSvg) {
+      teleSvg.setAttribute('transform', `rotate(${degFloat.toFixed(2)}, 230, 185)`);
+    }
+
+    const slitDirect = document.getElementById('slitDirect');
+    const slitMap = {
+      B: document.getElementById('slitBlue'),
+      G: document.getElementById('slitGreen'),
+      Y: document.getElementById('slitYellow'),
+      R: document.getElementById('slitRed')
+    };
+    const badge = document.getElementById('slitStatusBadge');
+
+    slitDirect.style.display = 'none';
+    Object.values(slitMap).forEach(el => { el.style.display = 'none'; });
+
+    if (!isAllConnected()) {
+      badge.innerText = 'கருவிகளை இணைக்கவும்';
+      badge.style.color = '#94a3b8';
+    } else {
+      const targets = getTeamColorTargets();
+      let matchedLabel = null;
+
+      const directDiff = circularDiffMinutes(teleMinutes, 0).diffMins;
+      if (directDiff <= 150) {
+        slitDirect.style.display = 'block';
+        const signed = ((teleMinutes + 32400) % 21600) - 10800;
+        slitDirect.style.left = `calc(50% + ${Math.max(-60, Math.min(60, signed * 0.45))}px)`;
+        if (directDiff === 0) matchedLabel = '⚪ நேர்கதிர் (Direct Ray — 0° 0\')';
+      }
+
+      COLORS.forEach(c => {
+        const dL = circularDiffMinutes(teleMinutes, targets[c.key].leftMin).diffMins;
+        const dR = circularDiffMinutes(teleMinutes, targets[c.key].rightMin).diffMins;
+        if (dL <= 150) {
+          slitMap[c.key].style.display = 'block';
+          const signed = ((teleMinutes - targets[c.key].leftMin + 32400) % 21600) - 10800;
+          slitMap[c.key].style.left = `calc(50% + ${Math.max(-60, Math.min(60, signed * 0.45))}px)`;
+          if (dL <= 3) matchedLabel = `✅ இடது ${c.name} (${c.key}) பொருந்தியுள்ளது!`;
+        } else if (dR <= 150) {
+          slitMap[c.key].style.display = 'block';
+          const signed = ((teleMinutes - targets[c.key].rightMin + 32400) % 21600) - 10800;
+          slitMap[c.key].style.left = `calc(50% + ${Math.max(-60, Math.min(60, signed * 0.45))}px)`;
+          if (dR <= 3) matchedLabel = `✅ வலது ${c.name} (${c.key}) பொருந்தியுள்ளது!`;
+        }
+      });
+
+      if (matchedLabel) {
+        badge.innerText = matchedLabel;
+        badge.style.color = '#4ade80';
+      } else {
+        badge.innerText = 'தொலைநோக்கியை இடது அல்லது வலது நிறக் கோட்டிற்கு நகர்த்தவும்';
+        badge.style.color = '#facc15';
+      }
+    }
+
+    const v1Mins = teleMinutes;
+    const v2Mins = (teleMinutes + 10800) % 21600;
+    const viewMins = activeVernierView === 1 ? v1Mins : v2Mins;
+    const parts = getVernierParts(viewMins);
+
+    document.getElementById('vernierLiveText').innerText =
+      `V${activeVernierView}: MSR = ${parts.msrText} | VSC = ${parts.vsc} | TR = ${parts.trText}`;
+
+    drawVernierZoomSvg(viewMins, parts.vsc);
+  }
+
+  function drawVernierZoomSvg(viewMins, vsc) {
+    const svg = document.getElementById('vernierZoomSvg');
+    let html = '';
+    const baseHalfDeg = Math.floor(viewMins / 30);
+    const msrStep = 10.6;
+    const startX = 28;
+
+    for (let i = -2; i <= 32; i++) {
+      const idx = baseHalfDeg + i;
+      const x = startX + i * msrStep - (vsc / 30) * msrStep;
+      if (x < 4 || x > 376) continue;
+      const degVal = ((((idx * 30) % 21600) + 21600) % 21600) / 60;
+      const isWholeDeg = Number.isInteger(degVal);
+      const tickH = isWholeDeg ? 17 : 10;
+      html += `<line x1="${x.toFixed(1)}" y1="36" x2="${x.toFixed(1)}" y2="${36 - tickH}" stroke="#0f172a" stroke-width="${isWholeDeg ? 1.5 : 0.9}"/>`;
+      if (isWholeDeg && (degVal % 2 === 0 || i <= 2)) {
+        html += `<text x="${x.toFixed(1)}" y="14" font-size="9" font-weight="bold" text-anchor="middle" fill="#1e3a8a">${degVal}°</text>`;
+      }
+    }
+    html += `<line x1="0" y1="36" x2="380" y2="36" stroke="#64748b" stroke-width="1"/>`;
+
+    const vsdStep = msrStep * (29 / 30);
+    for (let k = 0; k <= 30; k++) {
+      const vx = startX + k * vsdStep;
+      const isMajor = (k % 5 === 0);
+      const isCoincide = (k === vsc);
+      const vTickH = isCoincide ? 21 : (isMajor ? 16 : 9);
+      const strokeCol = isCoincide ? '#dc2626' : (isMajor ? '#0284c7' : '#64748b');
+      const strokeW = isCoincide ? 2.2 : (isMajor ? 1.4 : 0.9);
+
+      html += `<line x1="${vx.toFixed(1)}" y1="37" x2="${vx.toFixed(1)}" y2="${37 + vTickH}" stroke="${strokeCol}" stroke-width="${strokeW}"/>`;
+      if (isMajor) {
+        html += `<text x="${vx.toFixed(1)}" y="68" font-size="9.5" font-weight="bold" text-anchor="middle" fill="${isCoincide ? '#dc2626' : '#0369a1'}">${k}</text>`;
+      }
+    }
+    svg.innerHTML = html;
+  }
+
+  function recordCurrentColor(side) {
+    if (!isAllConnected()) {
+      setExplanation('warn', '⚠️ கருவிகள் இணைக்கப்படவில்லை', 'முதலில் அனைத்து 4 கருவிகளையும் இணைக்கவும்.');
+      return;
+    }
+    const targets = getTeamColorTargets();
+    let matchedColor = null;
+
+    COLORS.forEach(c => {
+      const targetMin = side === 'left' ? targets[c.key].leftMin : targets[c.key].rightMin;
+      if (circularDiffMinutes(teleMinutes, targetMin).diffMins <= 5) {
+        matchedColor = c;
+      }
+    });
+
+    if (!matchedColor) {
+      setExplanation('warn', '⚠️ நிறக் கோடு பொருந்தவில்லை', `தொலைநோக்கியை <strong>${side === 'left' ? 'இடது' : 'வலது'}</strong> புறம் உள்ள நீலம், பச்சை, மஞ்சள் அல்லது சிவப்பு நிறக் கோட்டில் துல்லியமாகப் பொருத்திய பிறகு பதிவு செய்க.`);
+      return;
+    }
+
+    const v1Mins = teleMinutes;
+    const v2Mins = (teleMinutes + 10800) % 21600;
+    const p1 = getVernierParts(v1Mins);
+    const p2 = getVernierParts(v2Mins);
+    const sideCode = side === 'left' ? 'L' : 'R';
+
+    records[matchedColor.key][side] = { v1: v1Mins, v2: v2Mins };
+
+    document.getElementById(`t_${matchedColor.key}_${sideCode}_v1_msr`).innerText = p1.msrText;
+    document.getElementById(`t_${matchedColor.key}_${sideCode}_v1_vsc`).innerText = p1.vsc;
+    document.getElementById(`t_${matchedColor.key}_${sideCode}_v1_tr`).innerText = p1.trText;
+
+    document.getElementById(`t_${matchedColor.key}_${sideCode}_v2_msr`).innerText = p2.msrText;
+    document.getElementById(`t_${matchedColor.key}_${sideCode}_v2_vsc`).innerText = p2.vsc;
+    document.getElementById(`t_${matchedColor.key}_${sideCode}_v2_tr`).innerText = p2.trText;
+
+    setExplanation('success', `✅ ${matchedColor.name} (${side === 'left' ? 'இடது' : 'வலது'}) பதிவானது`, `${matchedColor.name} நிறத்தின் ${side === 'left' ? 'இடது' : 'வலது'} அளவீடு TR = ${p1.trText} (V₁), ${p2.trText} (V₂) அட்டவணையில் பதிவானது.`);
+    computeAllCalculations();
+  }
+
+  function clearAllTable() {
+    COLORS.forEach(c => {
+      records[c.key] = { left: null, right: null };
+      ['L', 'R'].forEach(s => {
+        ['v1', 'v2'].forEach(v => {
+          ['msr', 'vsc', 'tr'].forEach(col => {
+            document.getElementById(`t_${c.key}_${s}_${v}_${col}`).innerText = '-';
+          });
+        });
+      });
+      document.getElementById(`t_${c.key}_diff1`).innerText = '-';
+      document.getElementById(`t_${c.key}_diff2`).innerText = '-';
+      document.getElementById(`t_${c.key}_avg2t`).innerText = '-';
+      document.getElementById(`t_${c.key}_avg2t_dup`).innerText = '-';
+      document.getElementById(`t_${c.key}_theta`).innerText = '-';
+    });
+    computeAllCalculations();
+  }
+
+  function computeAllCalculations() {
+    const N = 5e5;
+    const n = 1;
+
+    COLORS.forEach((c, idx) => {
+      const rec = records[c.key];
+      const card = document.getElementById(`calcCard-${c.key}`);
+      const resEl = document.getElementById(`res_${c.key}`);
+
+      if (rec.left && rec.right) {
+        const d1 = circularDiffMinutes(rec.left.v1, rec.right.v1);
+        const d2 = circularDiffMinutes(rec.left.v2, rec.right.v2);
+
+        const twoTheta1Str = formatDurationDegMin(d1.diffMins);
+        const twoTheta2Str = formatDurationDegMin(d2.diffMins);
+
+        const avg2ThetaMins = (d1.diffMins + d2.diffMins) / 2;
+        const thetaMins = avg2ThetaMins / 2;
+
+        const avg2ThetaStr = formatDurationDegMin(avg2ThetaMins);
+        const thetaStr = formatDurationDegMin(thetaMins);
+
+        document.getElementById(`t_${c.key}_diff1`).innerText = twoTheta1Str;
+        document.getElementById(`t_${c.key}_diff2`).innerText = twoTheta2Str;
+        document.getElementById(`t_${c.key}_avg2t`).innerText = avg2ThetaStr;
+        document.getElementById(`t_${c.key}_avg2t_dup`).innerText = avg2ThetaStr;
+        document.getElementById(`t_${c.key}_theta`).innerText = thetaStr;
+
+        const thetaRad = (thetaMins / 60) * (Math.PI / 180);
+        const sinVal = Math.sin(thetaRad);
+        const lambdaMeters = sinVal / (n * N);
+        const lambdaAngstrom = Math.round(lambdaMeters * 1e10);
+
+        const exp1 = d1.used360
+          ? `(${formatDegMin(d1.smaller)} + 360°) &minus; ${formatDegMin(d1.larger)} = <strong>${twoTheta1Str}</strong>`
+          : `${formatDegMin(d1.larger)} &minus; ${formatDegMin(d1.smaller)} = <strong>${twoTheta1Str}</strong>`;
+
+        const exp2 = d2.used360
+          ? `(${formatDegMin(d2.smaller)} + 360°) &minus; ${formatDegMin(d2.larger)} = <strong>${twoTheta2Str}</strong>`
+          : `${formatDegMin(d2.larger)} &minus; ${formatDegMin(d2.smaller)} = <strong>${twoTheta2Str}</strong>`;
+
+        card.innerHTML = `
+          <h4>(${idx + 1}) ${c.name} நிற ஒளிக்கு:</h4>
+          <div class="math-line">வெர்னியர் - I : 2&theta; = ${exp1}</div>
+          <div class="math-line">வெர்னியர் - II : 2&theta; = ${exp2}</div>
+          <div class="math-line">சராசரி : 2&theta; = <span class="frac"><span class="num">${twoTheta1Str} + ${twoTheta2Str}</span><span class="den">2</span></span> = <strong>${avg2ThetaStr}</strong> &nbsp;&rArr;&nbsp; <strong>&theta;<sub>${c.sub}</sub> = ${thetaStr}</strong></div>
+          <div class="math-line">
+            &lambda;<sub>${c.sub}</sub> = <span class="frac"><span class="num">sin &theta;<sub>${c.sub}</sub></span><span class="den">n N</span></span> = 
+            <span class="frac"><span class="num">sin(${thetaStr})</span><span class="den">1 &times; 5 &times; 10<sup>5</sup></span></span> = 
+            <span class="frac"><span class="num">${sinVal.toFixed(4)}</span><span class="den">5 &times; 10<sup>5</sup></span></span> = 
+            <strong style="color:#15803d;">${lambdaAngstrom} &times; 10<sup>&minus;10</sup> m = ${lambdaAngstrom} &Aring;</strong>
+          </div>
+        `;
+        resEl.innerText = `${lambdaAngstrom} × 10⁻¹⁰ m = ${lambdaAngstrom} Å`;
+      } else {
+        card.innerHTML = `
+          <h4>(${idx + 1}) ${c.name} நிற ஒளிக்கு:</h4>
+          <div class="math-line">வெர்னியர் - I : 2&theta; = ____</div>
+          <div class="math-line">வெர்னியர் - II : 2&theta; = ____</div>
+          <div class="math-line">சராசரி : 2&theta; = ____ &nbsp;&rArr;&nbsp; &theta;<sub>${c.sub}</sub> = ____</div>
+          <div class="math-line">&lambda;<sub>${c.sub}</sub> = <span class="frac"><span class="num">sin &theta;<sub>${c.sub}</sub></span><span class="den">n N</span></span> = ____ &times; 10<sup>&minus;10</sup> m = ____ &Aring;</div>
+        `;
+        resEl.innerHTML = `____ &times; 10<sup>&minus;10</sup> m = ____ &Aring;`;
+      }
+    });
+  }
+
+  function openViva() { document.getElementById('vivaModal').style.display = 'flex'; }
+  function closeViva() { document.getElementById('vivaModal').style.display = 'none'; }
+  function checkViva(btn, isCorrect, explanation) {
+    const fb = document.getElementById('vivaFeedback');
+    if (isCorrect) {
+      btn.style.background = '#dcfce7';
+      btn.style.borderColor = '#16a34a';
+      fb.style.background = '#f0fdf4';
+      fb.style.color = '#15803d';
+      fb.innerText = '✅ ' + explanation;
+    } else {
+      btn.style.background = '#fee2e2';
+      btn.style.borderColor = '#dc2626';
+      fb.style.background = '#fef2f2';
+      fb.style.color = '#b91c1c';
+      fb.innerText = '❌ ' + explanation;
+    }
+  }
+
+  buildObservationTableRows();
+  refreshApparatusUI();
+  computeAllCalculations();
+</script>
+</body>
+</html>
